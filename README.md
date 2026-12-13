@@ -1,2 +1,3 @@
-# valetfuel-site
-ValetFuel website (getvaletfuel.com)
+# ValetFuel website
+
+The public site for getvaletfuel.com, hosted on GitHub Pages.
