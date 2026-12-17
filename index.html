@@ -284,8 +284,10 @@ fetch('spots.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json
     requestAnimationFrame(() => el.querySelector('i').style.width = ((d.limit - left) / d.limit * 100) + '%');
   });
   if (left === 0 || d.open === false) {
-    btns.forEach(b => { b.textContent = 'Text VALET to join'; b.href = 'sms:+12392415444?&body=VALET'; b.removeAttribute('target'); });
-    st.textContent = 'Founding spots are full. Text VALET to 239-241-5444 and we will get you set up at the standard rate.';
+    // After the first 100: $120 link with code FIRSTYEAR97 prefilled = $97 every 28 days for 12 months, then $120.
+    const AFTER_URL = "https://buy.stripe.com/bJeaEW1Y0cFk8b0fqx9R602?prefilled_promo_code=FIRSTYEAR97";
+    btns.forEach(b => { b.textContent = 'Join the Full Tank Club'; b.href = AFTER_URL; b.target = '_blank'; b.rel = 'noopener'; });
+    st.textContent = 'Founding spots are full. New members pay $97 every 28 days for the first 12 months, then $120. Secure checkout by Stripe.';
   }
 }).catch(() => {});
 
