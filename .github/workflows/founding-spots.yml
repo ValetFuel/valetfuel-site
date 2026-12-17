@@ -1,0 +1,33 @@
+name: Update Founding spots counter
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'   # GitHub runs this about every 5 to 15 minutes
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: founding-spots
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/update-spots.mjs
+        env:
+          STRIPE_SPOTS_KEY: ${{ secrets.STRIPE_SPOTS_KEY }}
+      - name: Commit if the count changed
+        run: |
+          if git diff --quiet -- spots.json && git ls-files --error-unmatch spots.json >/dev/null 2>&1; then exit 0; fi
+          git config user.name "valetfuel-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add spots.json
+          git commit -m "Update Founding spots: $(cat spots.json)"
+          git push
