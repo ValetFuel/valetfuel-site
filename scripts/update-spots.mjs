@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 const KEY = process.env.STRIPE_SPOTS_KEY;
 const LINK = 'plink_1Um0AICjWbauo0AYk7BfXEnF'; // $97 Founding payment link
 const LIMIT = 100;
-if (!KEY) { console.error('STRIPE_SPOTS_KEY secret is missing'); process.exit(1); }
+if (!KEY) { console.log('STRIPE_SPOTS_KEY secret not added yet, skipping.'); process.exit(0); }
 
 const get = async (path) => {
   const r = await fetch('https://api.stripe.com/v1/' + path, { headers: { Authorization: 'Bearer ' + KEY } });
