@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: founding-spots
@@ -31,3 +32,20 @@ jobs:
           git add spots.json
           git commit -m "Update Founding spots: $(cat spots.json)"
           git push
+      - name: Remind Jared at 98 of 100
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          taken=$(node -p "require('./spots.json').taken")
+          if [ "$taken" -lt 98 ]; then exit 0; fi
+          if [ -n "$(gh issue list --label spots-98-reminder --state all --json number --jq '.[0].number')" ]; then exit 0; fi
+          gh label create spots-98-reminder --color FFC72C --force
+          gh issue create --label spots-98-reminder --assignee ValetFuel \
+            --title "Founding spots: $taken of 100 taken. Time to switch on the after-100 checkout" \
+            --body "$taken of 100 Founding spots are taken. Reminder of the plan:
+
+          - The \$97 Founding link closes itself at 100.
+          - New members then get the after-100 checkout: https://buy.stripe.com/bJeaEW1Y0cFk8b0fqx9R602?prefilled_promo_code=FIRSTYEAR97 (\$120 price with code FIRSTYEAR97 = \$97 every 28 days for 12 months, then \$120 automatically).
+          - getvaletfuel.com switches the Join buttons to it on its own at 100.
+
+          Check the after-100 checkout once more, then close this issue."
